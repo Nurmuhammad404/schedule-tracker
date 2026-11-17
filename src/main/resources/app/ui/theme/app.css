@@ -1,0 +1,512 @@
+/*
+ * Design tokens and component styles.
+ *
+ * Colors are looked-up colors on .root, redefined per theme by ThemeManager toggling
+ * .theme-light / .theme-dark on every scene root. Components only reference -color-* tokens,
+ * never literal colors. Modena's own variables are derived from the tokens so stock controls
+ * (text fields, menus, dialogs, scroll bars) follow the theme too.
+ *
+ * Type scale (px): 26 large title, 20 title, 15 headline, 13 body, 12 callout, 11 caption.
+ * Spacing scale (px): 4 8 12 16 24 32, mirrored in app.ui.Spacing.
+ */
+
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+
+    -color-bg: #FFFFFF;
+    -color-bg-sidebar: #F2F2F4;
+    -color-bg-subtle: #F5F5F7;
+    -color-bg-elevated: #FFFFFF;
+    -color-bg-control: #FFFFFF;
+    -color-bg-hover: rgba(0, 0, 0, 0.05);
+    -color-text: #1D1D1F;
+    -color-text-secondary: #6E6E73;
+    -color-text-tertiary: #A1A1A6;
+    -color-separator: #E3E3E8;
+    -color-border: #D2D2D7;
+    -color-accent: #007AFF;
+    -color-accent-hover: #0068DA;
+    -color-accent-subtle: rgba(0, 122, 255, 0.14);
+    -color-on-accent: #FFFFFF;
+    -color-icon: #6E6E73;
+    -color-danger: #FF3B30;
+    -color-success: #34C759;
+    -color-warning: #FF9500;
+    -color-banner-bg: #FFF4E5;
+    -color-banner-text: #7A4100;
+    -color-warning-text: #B25000;
+    /* Calendar blocks set their own -block-color inline; this is the fallback (e.g. the drag ghost). */
+    -block-color: #8E8E93;
+
+    /* Modena */
+    -fx-base: #ECECEE;
+    -fx-background: -color-bg;
+    -fx-control-inner-background: -color-bg-control;
+    -fx-accent: -color-accent;
+    -fx-default-button: -color-accent;
+    -fx-focus-color: -color-accent;
+    -fx-faint-focus-color: rgba(0, 122, 255, 0.25);
+    -fx-selection-bar: -color-accent;
+    -fx-selection-bar-non-focused: #DCDCE0;
+    -fx-box-border: -color-border;
+    -fx-text-box-border: -color-border;
+}
+
+.root.theme-dark {
+    -color-bg: #1E1E1F;
+    -color-bg-sidebar: #262628;
+    -color-bg-subtle: #2A2A2C;
+    -color-bg-elevated: #2C2C2E;
+    -color-bg-control: #2C2C2E;
+    -color-bg-hover: rgba(255, 255, 255, 0.06);
+    -color-text: #F5F5F7;
+    -color-text-secondary: #98989D;
+    -color-text-tertiary: #636366;
+    -color-separator: #38383A;
+    -color-border: #48484A;
+    -color-accent: #0A84FF;
+    -color-accent-hover: #409CFF;
+    -color-accent-subtle: rgba(10, 132, 255, 0.24);
+    -color-on-accent: #FFFFFF;
+    -color-icon: #98989D;
+    -color-danger: #FF453A;
+    -color-success: #30D158;
+    -color-warning: #FF9F0A;
+    -color-banner-bg: #3B2A12;
+    -color-banner-text: #FFD08A;
+    -color-warning-text: #FFB340;
+
+    -fx-base: #3A3A3C;
+    -fx-faint-focus-color: rgba(10, 132, 255, 0.3);
+    -fx-selection-bar-non-focused: #48484A;
+}
+
+/* ---------- Type ---------- */
+
+.label {
+    -fx-text-fill: -color-text;
+}
+
+.text-large-title { -fx-font-size: 26px; -fx-font-weight: bold; }
+.text-title { -fx-font-size: 20px; -fx-font-weight: 600; }
+.text-headline { -fx-font-size: 15px; -fx-font-weight: 600; }
+.text-body { -fx-font-size: 13px; }
+.text-callout { -fx-font-size: 12px; }
+.text-caption { -fx-font-size: 11px; }
+
+.label.text-secondary { -fx-text-fill: -color-text-secondary; }
+.label.text-tertiary { -fx-text-fill: -color-text-tertiary; }
+.label.text-danger { -fx-text-fill: -color-danger; }
+.label.text-warning { -fx-text-fill: -color-warning-text; }
+
+/* ---------- Spacing utilities ---------- */
+
+.pad-s { -fx-padding: 8px; }
+.pad-m { -fx-padding: 12px; }
+.pad-l { -fx-padding: 16px; }
+
+/* ---------- Icons ---------- */
+
+.icon {
+    -fx-fill: transparent;
+    -fx-stroke: -color-icon;
+    -fx-stroke-width: 1.4;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Shell ---------- */
+
+.sidebar {
+    -fx-background-color: -color-bg-sidebar;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 12px 8px 12px 8px;
+}
+
+.sidebar .list-view,
+.sidebar .list-view:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.sidebar .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 10px 6px 10px;
+    -fx-graphic-text-gap: 10px;
+    -fx-text-fill: -color-text;
+}
+
+.sidebar .list-cell:filled:hover { -fx-background-color: -color-bg-hover; }
+.sidebar .list-cell:filled:selected { -fx-background-color: -color-accent-subtle; -fx-text-fill: -color-text; }
+.sidebar .list-cell:filled:selected .icon { -fx-stroke: -color-accent; }
+
+.content,
+.screen {
+    -fx-background-color: -color-bg;
+}
+
+.banner {
+    -fx-background-color: -color-banner-bg;
+    -fx-padding: 8px 16px 8px 16px;
+}
+
+.banner .label { -fx-text-fill: -color-banner-text; }
+
+/* ---------- Lists ---------- */
+
+.content-list,
+.content-list:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.content-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8px 8px 8px 8px;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1px 0;
+    -fx-text-fill: -color-text;
+}
+
+.content-list .list-cell:empty { -fx-border-width: 0; }
+.content-list .list-cell:filled:hover { -fx-background-color: -color-bg-hover; }
+.content-list .list-cell:filled:selected { -fx-background-color: -color-accent-subtle; -fx-text-fill: -color-text; }
+
+/* ---------- Containers ---------- */
+
+.card {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 10px;
+    -fx-padding: 16px;
+}
+
+.section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.empty-state { -fx-padding: 48px 0 48px 0; }
+
+.badge {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 4px;
+    -fx-padding: 1px 6px 1px 6px;
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.swatch {
+    -fx-stroke: -color-separator;
+    -fx-stroke-width: 1;
+}
+
+/* ---------- Controls ---------- */
+
+/* Flat macOS-style push buttons: hairline border, solid fill, focus ring outside the border. */
+.button,
+.toggle-button,
+.menu-button {
+    -fx-background-color: -color-border, -color-bg-control;
+    -fx-background-insets: 0, 1px;
+    -fx-background-radius: 6px, 5px;
+    -fx-padding: 4px 12px 4px 12px;
+}
+
+.button:hover,
+.toggle-button:hover,
+.menu-button:hover { -fx-background-color: -color-border, derive(-color-bg-control, -4%); }
+
+.button:armed,
+.toggle-button:armed,
+.menu-button:showing { -fx-background-color: -color-border, derive(-color-bg-control, -10%); }
+
+.button:focused,
+.toggle-button:focused,
+.menu-button:focused {
+    -fx-background-color: -fx-faint-focus-color, -fx-focus-color, -color-bg-control;
+    -fx-background-insets: -2px, 0, 1px;
+    -fx-background-radius: 8px, 6px, 5px;
+}
+
+.button.accent,
+.button.accent:focused {
+    -fx-background-color: -fx-faint-focus-color, -color-accent;
+    -fx-background-insets: -2px, 0;
+    -fx-background-radius: 8px, 6px;
+    -fx-text-fill: -color-on-accent;
+}
+
+.button.accent,
+.button:default { -fx-background-color: transparent, -color-accent; -fx-background-insets: -2px, 0; -fx-text-fill: -color-on-accent; }
+.button.accent:hover,
+.button:default:hover { -fx-background-color: transparent, -color-accent-hover; }
+.button:default:focused { -fx-background-color: -fx-faint-focus-color, -color-accent; }
+.button:default:disabled { -fx-opacity: 0.4; }
+
+.button.flat,
+.button.flat:focused {
+    -fx-background-color: transparent;
+    -fx-padding: 4px 6px 4px 6px;
+}
+
+.button.flat:hover { -fx-background-color: -color-bg-hover; }
+
+.text-field,
+.date-picker,
+.combo-box-base {
+    -fx-background-radius: 6px;
+}
+
+.segmented {
+    -fx-spacing: 0;
+}
+
+.segmented .toggle-button { -fx-background-radius: 0; -fx-padding: 4px 16px 4px 16px; }
+/* JavaFX CSS has no structural pseudo-classes; Segmented assigns .first / .last. */
+.segmented .toggle-button.first { -fx-background-radius: 6px 0 0 6px; }
+.segmented .toggle-button.last { -fx-background-radius: 0 6px 6px 0; }
+.segmented .toggle-button:selected,
+.segmented .toggle-button:selected:focused {
+    -fx-background-color: -color-accent;
+    -fx-background-insets: 0;
+    -fx-text-fill: -color-on-accent;
+}
+
+/* ---------- Week overview ---------- */
+
+.summary-grid .label.column-header {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-tertiary;
+}
+
+.summary-grid .label.today { -fx-font-weight: 600; -fx-text-fill: -color-accent; }
+
+/* ---------- Today ---------- */
+
+.quick-add {
+    -fx-font-size: 14px;
+    -fx-padding: 7px 10px 7px 10px;
+    -fx-background-radius: 8px;
+}
+
+.chip {
+    -fx-background-color: -color-accent-subtle;
+    -fx-background-radius: 4px;
+    -fx-padding: 2px 8px 2px 8px;
+    -fx-font-size: 11px;
+}
+
+.label.chip { -fx-text-fill: -color-text; }
+
+.summary .progress-bar > .track {
+    -fx-background-color: -color-separator;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3px;
+}
+
+.summary .progress-bar > .bar {
+    -fx-background-color: -color-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3px;
+    -fx-padding: 3px;
+}
+
+.content-list .list-cell:group {
+    -fx-padding: 16px 8px 4px 8px;
+    -fx-border-width: 0;
+}
+
+.content-list .list-cell:group:hover,
+.content-list .list-cell:group:selected { -fx-background-color: transparent; }
+
+.group-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.label.group-title { -fx-text-fill: -color-text-secondary; }
+
+.content-list .list-cell:done .label.task-title { -fx-text-fill: -color-text-tertiary; }
+.content-list .list-cell:done .task-title .text { -fx-strikethrough: true; }
+
+.label.repeat-glyph { -fx-text-fill: -color-text-tertiary; -fx-font-size: 12px; }
+
+.content-list .list-cell:drop-above {
+    -fx-border-color: -color-accent transparent -color-separator transparent;
+    -fx-border-width: 2px 0 1px 0;
+}
+
+.content-list .list-cell:drop-below {
+    -fx-border-color: transparent transparent -color-accent transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+/* ---------- Task editor ---------- */
+
+.weekday-toggle {
+    -fx-min-width: 30px;
+    -fx-padding: 3px 0 3px 0;
+}
+
+.weekday-toggle:selected,
+.weekday-toggle:selected:focused {
+    -fx-background-color: -color-accent;
+    -fx-background-insets: 0;
+    -fx-text-fill: -color-on-accent;
+}
+
+/* ---------- Timer ---------- */
+
+.timer {
+    -fx-background-color: -color-bg-elevated;
+    -fx-background-radius: 8px;
+    -fx-border-color: -color-separator;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 6px 8px 10px;
+}
+
+.timer-dot { -fx-fill: -color-danger; }
+.label.timer-title { -fx-font-size: 12px; -fx-font-weight: 600; }
+.label.timer-elapsed { -fx-font-family: "Menlo"; -fx-font-size: 12px; -fx-text-fill: -color-text-secondary; }
+
+.timer-button .icon { -fx-stroke: -color-text-tertiary; }
+.content-list .list-cell:running .timer-button .icon { -fx-stroke: -color-danger; }
+.timer-stop .icon { -fx-stroke: -color-danger; }
+
+/* ---------- Week calendar ---------- */
+
+.calendar-header {
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.label.day-name { -fx-font-size: 12px; -fx-font-weight: 600; }
+.label.day-name.today { -fx-text-fill: -color-accent; }
+
+.calendar-all-day {
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1px 0;
+    -fx-min-height: 28px;
+}
+
+.calendar-scroll,
+.calendar-scroll > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.calendar-grid { -fx-background-color: -color-bg; }
+
+.hour-line { -fx-background-color: -color-separator; }
+.half-hour-line { -fx-background-color: -color-separator; -fx-opacity: 0.4; }
+.day-line { -fx-background-color: -color-separator; }
+.today-column { -fx-background-color: -color-accent-subtle; -fx-opacity: 0.35; }
+.now-line { -fx-background-color: -color-danger; }
+.label.hour-label { -fx-font-size: 10px; -fx-text-fill: -color-text-tertiary; -fx-alignment: center-right; }
+
+.planned-block {
+    -fx-background-color: derive(-block-color, 72%);
+    -fx-background-radius: 5px;
+    -fx-border-color: -block-color;
+    -fx-border-width: 0 0 0 3px;
+    -fx-padding: 2px 4px 2px 6px;
+}
+
+.theme-dark .planned-block { -fx-background-color: derive(-block-color, -52%); }
+.planned-block.estimated { -fx-border-style: segments(3, 3); -fx-opacity: 0.85; }
+.planned-block.done { -fx-opacity: 0.5; }
+.planned-block.done .block-title .text { -fx-strikethrough: true; }
+.planned-block.ghost { -fx-opacity: 0.55; }
+.planned-block.dragging { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 2); }
+
+.label.block-title { -fx-font-size: 11px; -fx-font-weight: 600; -fx-text-fill: -color-text; }
+.label.block-time { -fx-font-size: 10px; -fx-text-fill: -color-text-secondary; }
+
+.tracked-block {
+    -fx-background-color: -block-color;
+    -fx-background-radius: 2px;
+}
+
+.tracked-block.running { -fx-opacity: 0.6; }
+
+.untimed-chip {
+    -fx-background-color: derive(-block-color, 72%);
+    -fx-background-radius: 4px;
+    -fx-padding: 1px 6px 1px 6px;
+    -fx-font-size: 11px;
+}
+
+.theme-dark .untimed-chip { -fx-background-color: derive(-block-color, -52%); }
+.label.untimed-chip { -fx-text-fill: -color-text; }
+.label.untimed-chip.done { -fx-opacity: 0.5; }
+
+.label.overloaded { -fx-text-fill: -color-warning-text; -fx-font-weight: 600; }
+
+/* ---------- Stats ---------- */
+
+.plain-scroll,
+.plain-scroll > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+
+.bar-track {
+    -fx-background-color: -color-separator;
+    -fx-background-radius: 4px;
+}
+
+.bar-fill {
+    -bar-color: -color-accent;
+    -fx-background-color: -bar-color;
+    -fx-background-radius: 4px;
+}
+
+.pace-marker { -fx-background-color: -color-text-secondary; }
+
+.status-pill {
+    -fx-background-radius: 4px;
+    -fx-padding: 1px 6px 1px 6px;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.label.status-achieved { -fx-background-color: -color-accent-subtle; -fx-text-fill: -color-accent; }
+.label.status-on-track { -fx-background-color: rgba(52, 199, 89, 0.18); -fx-text-fill: -color-success; }
+.label.status-behind { -fx-background-color: rgba(255, 149, 0, 0.18); -fx-text-fill: -color-warning-text; }
+.label.status-at-risk { -fx-background-color: rgba(255, 59, 48, 0.16); -fx-text-fill: -color-danger; }
+.label.status-missed { -fx-background-color: -color-bg-hover; -fx-text-fill: -color-text-secondary; }
+
+.label.streak-current { -fx-text-fill: -color-accent; -fx-font-weight: 600; }
+
+.heat-cell { -fx-background-radius: 2px; -fx-background-color: -color-accent; }
+.heat-none { -fx-background-color: -color-bg-hover; }
+.heat-future { -fx-background-color: transparent; -fx-border-color: -color-separator; -fx-border-radius: 2px; }
+.heat-0 { -fx-background-color: -color-separator; }
+.heat-1 { -fx-opacity: 0.3; }
+.heat-2 { -fx-opacity: 0.5; }
+.heat-3 { -fx-opacity: 0.75; }
+.heat-4 { -fx-opacity: 1; }
+.heat-today { -fx-border-color: -color-text; -fx-border-width: 1px; -fx-border-radius: 2px; }
+.label.heat-label { -fx-font-size: 9px; }
+
+.trend-chart { -fx-padding: 0; }
+.trend-chart .chart-plot-background { -fx-background-color: transparent; }
+.trend-chart .chart-vertical-grid-lines { -fx-stroke: transparent; }
+.trend-chart .chart-horizontal-grid-lines { -fx-stroke: -color-separator; }
+.trend-chart .chart-alternative-row-fill { -fx-fill: transparent; }
+.trend-chart .axis { -fx-tick-label-fill: -color-text-secondary; -fx-tick-label-font-size: 10px; }
+.trend-chart .axis-label { -fx-text-fill: -color-text-secondary; -fx-font-size: 11px; }
+.trend-chart .axis-tick-mark,
+.trend-chart .axis-minor-tick-mark { -fx-stroke: transparent; }
+.trend-chart .chart-vertical-zero-line,
+.trend-chart .chart-horizontal-zero-line { -fx-stroke: -color-border; }
+.trend-chart .chart-legend { -fx-background-color: transparent; }
+.trend-chart .chart-legend-item { -fx-text-fill: -color-text-secondary; }
+.trend-chart .default-color0.chart-series-line { -fx-stroke: -color-text-tertiary; -fx-stroke-dash-array: 5 4; -fx-stroke-width: 2px; }
+.trend-chart .default-color0.chart-line-symbol { -fx-background-color: -color-text-tertiary, -color-bg-subtle; }
+.trend-chart .default-color1.chart-series-line { -fx-stroke: -color-accent; -fx-stroke-width: 2px; }
+.trend-chart .default-color1.chart-line-symbol { -fx-background-color: -color-accent, -color-bg-subtle; }
+
+.menu-button > .label { -fx-padding: 0 4px 0 0; }
+.menu-button > .arrow-button { -fx-padding: 0 0 0 4px; -fx-background-color: transparent; }
+.menu-button > .arrow-button > .arrow { -fx-background-color: -color-text-secondary; }
