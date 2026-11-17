@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     name: Test and package (macOS, Apple Silicon)
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 40
     env:
       JAVAFX_JMODS_CACHE: ${{ github.workspace }}/.cache/javafx

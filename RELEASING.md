@@ -28,7 +28,7 @@ blocks it elsewhere.
 
 ## CI
 
-`.github/workflows/build.yml` runs on every push and pull request (macos-14, Apple Silicon): tests,
+`.github/workflows/build.yml` runs on every push and pull request (macos-15, Apple Silicon): tests,
 packaging, a launch check, and the dmg as a build artifact. Pushing a tag `vX.Y.Z` sets that version
 and publishes a GitHub release with the dmg.
 
